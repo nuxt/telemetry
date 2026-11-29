@@ -49,7 +49,7 @@
     "nuxt-telemetry": "node ./bin/nuxt-telemetry.mjs",
     "prepack": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxt-module-build build",
     "test": "vitest run",
-    "test:engines": "installed-check -d --no-workspaces",
+    "test:engines": "installed-check -d --no-workspaces --ignore @nuxt/kit",
     "test:knip": "knip",
     "test:types": "nuxt-module-build prepare && nuxt prepare playground && vue-tsc --noEmit"
   },

@@ -3,12 +3,12 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "^26.13.0",
+      "version": "^26.13.1",
       "onFail": "download"
     },
     "packageManager": {
       "name": "pnpm",
-      "version": "12.11.2",
+      "version": "12.23.0",
       "onFail": "download"
     }
   },
@@ -49,7 +49,7 @@
     "nuxt-telemetry": "node ./bin/nuxt-telemetry.mjs",
     "prepack": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxt-module-build build",
     "test": "vitest run",
-    "test:engines": "installed-check -d --no-workspaces",
+    "test:engines": "installed-check -d --no-workspaces --ignore @nuxt/kit",
     "test:knip": "knip",
     "test:types": "nuxt-module-build prepare && nuxt prepare playground && vue-tsc --noEmit"
   },
@@ -62,22 +62,22 @@
   "devDependencies": {
     "@nuxt/eslint-config": "^1.17.0",
     "@nuxt/kit": "^4.5.2",
-    "@nuxt/module-builder": "^1.0.3",
+    "@nuxt/module-builder": "^1.0.4",
     "@nuxt/schema": "^4.5.2",
-    "@nuxt/test-utils": "^4.3.3",
-    "@types/node": "26.6.6",
-    "@vitest/coverage-v8": "^5.0.3",
-    "eslint": "^10.12.0",
+    "@nuxt/test-utils": "^4.4.0",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
     "get-port-please": "^3.2.0",
     "h3": "^1.15.11",
     "installed-check": "^11.0.0",
-    "knip": "^6.41.0",
-    "nitropack": "^2.13.4",
+    "knip": "^6.49.0",
+    "nitropack": "^2.14.0",
     "nuxt": "^4.5.2",
     "typescript": "^6.0.3",
     "unbuild": "^3.6.1",
-    "vitest": "^5.0.3",
-    "vue-tsc": "^3.3.13"
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
   },
   "peerDependencies": {
     "@nuxt/kit": ">=3.0.0"

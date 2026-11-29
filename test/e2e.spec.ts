@@ -59,11 +59,13 @@ describe('@nuxt/telemetry', () => {
   it('should build project', async () => {
     await $fetch('/')
     for (const log of logs) {
-      const devtoolLog = log.body.events.find((event: any) => event.moduleName === '@nuxt/devtools')
-      expect(devtoolLog.timing).toBeDefined()
-      expect(devtoolLog.version).toBeDefined()
-      delete devtoolLog.timing
-      delete devtoolLog.version
+      const devtoolsLog = log.body.events.find((event: any) => /^@nuxt\/devtools(?:-onboard)?$/.test(event.moduleName))
+      expect(devtoolsLog.timing).toBeDefined()
+      expect(devtoolsLog.version).toBeDefined()
+      delete devtoolsLog.timing
+      delete devtoolsLog.version
+      // nuxt 4.7 loads the devtools module as `@nuxt/devtools-onboard`
+      devtoolsLog.moduleName = '@nuxt/devtools'
 
       const telemetryLog = log.body.events.find((event: any) => event.moduleName === '@nuxt/telemetry')
       expect(telemetryLog.timing).toBeDefined()
